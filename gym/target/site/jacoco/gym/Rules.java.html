@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Rules.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">gym</a> &gt; <a href="index.source.html" class="el_package">gym</a> &gt; <span class="el_source">Rules.java</span></div><h1>Rules.java</h1><pre class="source lang-java linenums">package gym;
+
+/** Pure business rules: the easiest target for partition and boundary tests. */
+public final class Rules {
+    public static final double MONTHLY = 30, NO_SHOW_FEE = 5;
+    public static final int MAX_FAILS = 3, MAX_WAITLIST = 10, CANCEL_HOURS = 2;
+
+    private Rules() {}
+
+    public static void range(long v, long min, long max, String what) {
+<span class="fc bfc" id="L11" title="All 4 branches covered.">        if (v &lt; min || v &gt; max) throw new IllegalArgumentException(what + &quot; must be &quot; + min + &quot;-&quot; + max);</span>
+<span class="fc" id="L12">    }</span>
+    public static void require(boolean ok, String message) {
+<span class="fc bfc" id="L14" title="All 2 branches covered.">        if (!ok) throw new IllegalArgumentException(message);</span>
+<span class="fc" id="L15">    }</span>
+    public static void password(String p) {
+<span class="fc" id="L17">        range(p.length(), 8, 20, &quot;Password length&quot;);</span>
+<span class="fc" id="L18">    }</span>
+    public static double price(int months) {
+<span class="fc" id="L20">        range(months, 1, 12, &quot;Months&quot;);</span>
+<span class="fc bfc" id="L21" title="All 6 branches covered.">        double discount = months == 12 ? 0.20 : months &gt;= 6 ? 0.10 : months &gt;= 3 ? 0.05 : 0;</span>
+<span class="fc" id="L22">        return months * MONTHLY * (1 - discount);</span>
+    }
+    public static double promo(double price, String code) {
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (code.isBlank()) return price;</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (code.equals(&quot;SAVE10&quot;)) return price * 0.90;</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (code.equals(&quot;STUDENT20&quot;)) return price * 0.80;</span>
+<span class="fc" id="L28">        throw new IllegalArgumentException(&quot;Invalid promo code&quot;);</span>
+    }
+    public static double refund(double paid, long daysLeft, long totalDays) {
+<span class="fc" id="L31">        return Math.max(0, Math.min(daysLeft, totalDays)) * paid * 0.8 / totalDays;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
